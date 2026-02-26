@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Table Tennis Rules Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+    .quiz-container { max-width: 850px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+    h1 { text-align: center; }
+    .question { margin: 20px 0; }
+    .options button { display: block; margin: 5px 0; padding: 10px; width: 100%; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    #score { margin-top: 20px; font-size: 18px; font-weight: bold; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Table Tennis Rules & Skills Quiz</h1>
+    <label for="numQuestions">Number of Questions:</label>
+    <input type="number" id="numQuestions" min="1" max="25" value="5">
+    <button onclick="startQuiz()">Start Quiz</button>
+    <div id="quiz"></div>
+    <div id="score"></div>
+  </div>
+
+  <script>
+    const questions = [
+      // History
+      { q: "Who is considered by ITTF as the inventor of table tennis?", options: ["John Jacques", "David Foster", "Maria Mednyanszky", "Angelica Rozeanu"], answer: 1 },
+      { q: "When was the International Table Tennis Federation (ITTF) founded?", options: ["1922", "1926", "1935", "1952"], answer: 1 },
+
+      // Facilities & Equipment
+      { q: "What is the official length of a table tennis table?", options: ["8 feet", "9 feet", "10 feet", "12 feet"], answer: 1 },
+      { q: "The net height in table tennis is...", options: ["5 inches", "6 inches", "7 inches", "8 inches"], answer: 1 },
+      { q: "The official ball diameter is...", options: ["38 mm", "40 mm", "42 mm", "45 mm"], answer: 1 },
+
+      // Mechanics & Rules
+      { q: "A match is played until a player/team scores...", options: ["15 points", "21 points", "11 points", "25 points"], answer: 2 },
+      { q: "A player gains a point if the opponent...", options: ["Fails to hit the ball", "Volleys the ball", "Lets the ball bounce twice", "All of the above"], answer: 3 },
+
+      // Serving
+      { q: "During service, the ball must be tossed...", options: ["At least 6 inches vertically", "At least 10 inches vertically", "Sideways with spin", "From below the table"], answer: 0 },
+      { q: "In doubles, the serve must land...", options: ["Anywhere on receiver’s side", "On the left half", "On the right half", "On the center line"], answer: 2 },
+
+      // Returning
+      { q: "A return is good if...", options: ["It passes over/around the net and lands on opponent’s side", "It touches the net and goes out", "It hits the umpire", "It bounces twice"], answer: 0 },
+
+      // Lets
+      { q: "A rally is a let if...", options: ["Ball touches net during legal serve", "Receiver not ready", "Play interrupted by officials", "All of the above"], answer: 3 },
+
+      // Fundamental Skills
+      { q: "Which grip resembles shaking hands?", options: ["Penhold grip", "Shakehand grip", "Thumb grip", "Cross grip"], answer: 1 },
+      { q: "Which grip resembles holding a pen?", options: ["Shakehand grip", "Penhold grip", "Closed grip", "Neutral grip"], answer: 1 },
+
+      // Spin & Paddle Angles
+      { q: "A closed paddle angle (tilted downward) is used for...", options: ["Backspin", "Topspin", "Sidespin", "Serve"], answer: 1 },
+      { q: "An open paddle angle (tilted upward) is used for...", options: ["Topspin", "Backspin", "Sidespin", "Drive"], answer: 1 },
+
+      // Glossary Situations
+      { q: "What is an 'Ace' in table tennis?", options: ["A serve the receiver cannot reach", "A smash shot", "A double bounce", "A topspin loop"], answer: 0 },
+      { q: "What does 'Volley' mean in table tennis?", options: ["Hitting the ball before it bounces", "A defensive lob", "A serve replay", "A backhand push"], answer: 0 },
+      { q: "What is the 'Expedite' rule?", options: ["Game ends at 15 points", "After 10 minutes, each player serves 1 point in turn and receiver scores if they return 13 shots", "Replay after net serve", "Timeout after 6 points"], answer: 1 }
+    ];
+
+    let currentQuestions = [];
+    let score = 0;
+    let answered = 0;
+
+    function startQuiz() {
+      const num = document.getElementById("numQuestions").value;
+      // Randomize questions
+      currentQuestions = questions.sort(() => Math.random() - 0.5).slice(0, num);
+      score = 0;
+      answered = 0;
+      document.getElementById("score").innerHTML = "";
+      displayQuiz();
+    }
+
+    function displayQuiz() {
+      const quizDiv = document.getElementById("quiz");
+      quizDiv.innerHTML = "";
+      currentQuestions.forEach((q, index) => {
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "question";
+        questionDiv.innerHTML = `<p>${index+1}. ${q.q}</p>`;
+        
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+        
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.textContent = opt;
+          btn.onclick = () => checkAnswer(index, i, btn, q.answer);
+          optionsDiv.appendChild(btn);
+        });
+        
+        questionDiv.appendChild(optionsDiv);
+        quizDiv.appendChild(questionDiv);
+      });
+    }
+
+    function checkAnswer(qIndex, chosen, btn, correct) {
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      if (chosen === correct) {
+        feedback.textContent = "✅ Correct!";
+        score++;
+      } else {
+        feedback.textContent = `❌ Wrong! Correct answer: ${currentQuestions[qIndex].options[correct]}`;
+      }
+      btn.parentNode.appendChild(feedback);
+
+      answered++;
+      if (answered === currentQuestions.length) {
+        document.getElementById("score").innerHTML = `Final Score: ${score}/${currentQuestions.length}`;
+      }
+    }
+  </script>
+</body>
+</html>
